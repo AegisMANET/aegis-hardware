@@ -1,0 +1,17 @@
+[package]
+name = "hil-harness"
+description = "Host controller for the wired MCU hardware-in-the-loop bench."
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AegisMANET/aegis-hardware"
+publish = false
+
+# Standalone: a host (std) crate, kept out of the embedded firmware workspace.
+[workspace]
+
+[dependencies]
+am-types = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1", features = ["std"] }
+am-conformance = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1" }
+am-transport-serial = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1", features = ["std", "uart", "can", "spi"] }

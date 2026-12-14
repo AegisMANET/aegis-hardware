@@ -1,0 +1,8 @@
+[patch."https://github.com/PervasiveDigital/aegismanet"]
+am-types = { path = "../aegismanet/crates/am-types" }
+am-platform = { path = "../aegismanet/crates/am-platform" }
+am-wire = { path = "../aegismanet/crates/am-wire" }
+am-crypto = { path = "../aegismanet/crates/am-crypto" }
+am-transport-serial = { path = "../aegismanet/crates/am-transport-serial" }
+am-conformance = { path = "../aegismanet/crates/am-conformance" }
+dtn-core = { path = "../aegismanet/crates/dtn-core" }

@@ -1,0 +1,21 @@
+# B-U585 step 2 soak, 2026-12-11 (local time). Reset 19:05:29, one probe-rs attach 19:05:33-19:06:48.
+# Start read (~90 s): see step2-log.txt. One read-only hot-plug read at the end:
+Fri Dec 11 20:37:23 CET 2026
+## secure tzic_count, tzic_sr[0..3] (0x30000024, 20 bytes)
+0x30000024 : 00000000 00000000 00000000 00000000
+0x30000034 : 00000000
+## secure ping_count (0x30000038, 4 bytes)
+0x30000038 : 0000005D
+## NS CRUMBS magic,boots,phase,blinks,buttons,ewi_fired (0x200401DC, 24 bytes)
+0x200401DC : 53543250 00000002 00000002 00001591
+0x200401EC : 0000000C 00000000
+## RCC_CSR (NS) (0x46020CF4, 4 bytes)
+0x46020CF4 : 00004400
+## NS RTT_BLOCKING_CLEARED (0x20040050, 4 bytes)
+0x20040050 : 00000001
+## RTT up channel size,write,read,flags (0x20040028, 16 bytes)
+0x20040028 : 00000400 00000061 0000006B 00000001
+Fri Dec 11 20:37:30 CET 2026
+# uptime 0x1591 = 5521 s, ping 0x5D = 93 (92 heartbeats + 1 at boot), tzic_count 0, ewi_fired 0,
+# RCC_CSR 0x4400 (no reset flags), 12 button events (Martin's LED check), RTT guard count 1, flags 0x1.
+# RTT write pointer 0x61 is just behind the host's read pointer 0x6B: the buffer filled and wrapped, app still running.

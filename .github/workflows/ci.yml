@@ -1,0 +1,65 @@
+name: CI
+
+# Cost guards: one run per branch or PR (older runs are cancelled), a timeout on every
+# job, Linux runners only, cargo caching, and docs-only changes skip CI.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE-*", ".github/ISSUE_TEMPLATE/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**", "LICENSE-*", ".github/ISSUE_TEMPLATE/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          components: rustfmt
+      - run: find firmware tools -name '*.rs' -not -path '*/target/*' -print0 | xargs -0 rustfmt --check --edition 2021
+
+  # The aegismanet dependency is pinned to the private repo until the public repo has a
+  # release tag. Set the repository variable AEGISMANET_DEP_PUBLIC to true once
+  # firmware/Cargo.toml and tools/hil-harness/Cargo.toml point at the public tag.
+  build:
+    if: vars.AEGISMANET_DEP_PUBLIC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          targets: thumbv7em-none-eabihf
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            firmware
+            tools/hil-harness
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo build --release --locked
+        working-directory: firmware
+      - run: cargo clippy --all-targets --locked -- -D warnings
+        working-directory: tools/hil-harness
+      - run: cargo test --locked
+        working-directory: tools/hil-harness

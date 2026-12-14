@@ -1,0 +1,26 @@
+# B-U585 step 3, 2026-12-11. STEP3 secure image + step3-ns, jumper D11-D12. RTT log:
+0.000000 [INFO ] reset flags: RCC_CSR=0x14000000 (IWDG=false SW=true PIN=true BOR=false) (step3_ns step3-ns/src/diag.rs:112)
+0.000000 [INFO ] previous run: boots=5 phase=0 blinks=0 buttons=0 ewi_fired=0 (step3_ns step3-ns/src/diag.rs:123)
+0.000000 [INFO ] IWDG option bits: IWDG_SW=1 IWDG_STOP=1 (1 = runs in Stop) (step3_ns step3-ns/src/diag.rs:175)
+0.000000 [INFO ] security: VTOR=0x08100000 (expect 0x08100000) TZEN=true code@0x081009ad TT=0x000c0000 sp@0x200bff00 TT=0x000c0000 (step3_ns step3-ns/src/main.rs:97)
+0.000000 [INFO ] nsc: SECURE_GetVersion=0x00010100 SECURE_Ping(41)=42 (step3_ns step3-ns/src/main.rs:109)
+0.000006 [INFO ] step3: embassy init done (non-secure) (step3_ns step3-ns/src/main.rs:67)
+0.000032 [INFO ] clock: PASS secure SYSCLK=48000000 Hz, RCC_SECCFGR=0x00e4 (step3_ns step3-ns/src/periph.rs:39)
+0.000304 [INFO ] IWDG: 4 s timeout, early-wakeup post-mortem at 2 s (step3_ns step3-ns/src/diag.rs:198)
+0.000730 [INFO ] spi: PASS 32-byte DMA loopback (step3_ns step3-ns/src/periph.rs:100)
+0.000773 [INFO ] ospi: OCTOSPIM P1CR 0x00050303 -> 0x03010111, P2CR 0x07050333 -> 0x07050333 (step3_ns step3-ns/src/periph.rs:126)
+0.000865 [INFO ] ospi: PASS JEDEC ID [c2, 85, 3a] (Macronix MX25LM51245G) (step3_ns step3-ns/src/periph.rs:166)
+0.000936 [INFO ] ospi: PASS read 16 bytes at 0: [ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff] (step3_ns step3-ns/src/periph.rs:191)
+0.001047 [INFO ] step3: running (step3_ns step3-ns/src/main.rs:84)
+0.006780 [INFO ] usart: banner sent (check the VCP terminal) (step3_ns step3-ns/src/periph.rs:64)
+13.985888 [INFO ] usart: received 20 bytes: [68, 65, 6c, 6c, 6f, 20, 66, 72, 6f, 6d, 20, 74, 68, 65, 20, 6d, 61, 63, 0d, 0a] (step3_ns step3-ns/src/periph.rs:71)
+60.000385 [INFO ] heartbeat: uptime 60 s, secure ping 61, rtt flags 0x1, blocking mode cleared 1 times (step3_ns step3-ns/src/main.rs:162)
+
+# ST-LINK VCP (USART1) at 115200, the Mac sent 'hello from the mac
+' after 20 s:
+^M
+aegis step3: USART1 + GPDMA from the non-secure image. Type something.^M
+echo: hello from the mac^M
+^M
+
+# Read-only hot-plug read afterwards (secure RAM): tzic_count 0, tzic_sr all 0, ping_count 2 (boot + 1 heartbeat).

@@ -1,0 +1,22 @@
+# step3-ns-main on the B-U585, 2026-12-11: embassy fork (main 8b3dfe71a + branch stm32-u5-secure-owned-msi), STEP3 secure image.
+# Without the branch, init() hung in the HSI safe-default switch (SWS wait). OSPI here uses GPDMA CH4, no OCTOSPIM workaround.
+0.000000 [INFO ] reset flags: RCC_CSR=0x14000000 (IWDG=false SW=true PIN=true BOR=false) (step3_ns_main step3-ns-main/src/diag.rs:112)
+0.000000 [INFO ] previous run: boots=3 phase=0 blinks=0 buttons=0 ewi_fired=0 (step3_ns_main step3-ns-main/src/diag.rs:123)
+0.000000 [INFO ] IWDG option bits: IWDG_SW=1 IWDG_STOP=1 (1 = runs in Stop) (step3_ns_main step3-ns-main/src/diag.rs:175)
+0.000000 [INFO ] security: VTOR=0x08100000 (expect 0x08100000) TZEN=true code@0x08100d71 TT=0x000c0000 sp@0x200bfe50 TT=0x000c0000 (step3_ns_main step3-ns-main/src/main.rs:98)
+0.000000 [INFO ] nsc: SECURE_GetVersion=0x00010100 SECURE_Ping(41)=42 (step3_ns_main step3-ns-main/src/main.rs:110)
+0.000006 [INFO ] step3: embassy init done (non-secure) (step3_ns_main step3-ns-main/src/main.rs:68)
+0.000033 [INFO ] clock: PASS secure SYSCLK=48000000 Hz, RCC_SECCFGR=0x00e4 (step3_ns_main step3-ns-main/src/periph.rs:39)
+0.000294 [INFO ] IWDG: 4 s timeout, early-wakeup post-mortem at 2 s (step3_ns_main step3-ns-main/src/diag.rs:198)
+0.000729 [INFO ] spi: PASS 32-byte DMA loopback (step3_ns_main step3-ns-main/src/periph.rs:100)
+0.000796 [INFO ] ospi: PASS JEDEC ID [c2, 85, 3a] (Macronix MX25LM51245G) (step3_ns_main step3-ns-main/src/periph.rs:139)
+0.000876 [INFO ] ospi: PASS read 16 bytes at 0: [ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff] (step3_ns_main step3-ns-main/src/periph.rs:164)
+0.000989 [INFO ] step3: running (step3_ns_main step3-ns-main/src/main.rs:85)
+0.006726 [INFO ] usart: banner sent (check the VCP terminal) (step3_ns_main step3-ns-main/src/periph.rs:64)
+15.445541 [INFO ] usart: received 20 bytes: [68, 65, 6c, 6c, 6f, 20, 66, 72, 6f, 6d, 20, 74, 68, 65, 20, 6d, 61, 63, 0d, 0a] (step3_ns_main step3-ns-main/src/periph.rs:71)
+60.000382 [INFO ] heartbeat: uptime 60 s, secure ping 61, rtt flags 0x1, blocking mode cleared 1 times (step3_ns_main step3-ns-main/src/main.rs:163)
+# VCP:
+^M
+aegis step3: USART1 + GPDMA from the non-secure image. Type something.^M
+echo: hello from the mac^M
+^M

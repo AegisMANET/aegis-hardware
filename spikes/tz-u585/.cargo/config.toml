@@ -1,0 +1,10 @@
+[build]
+# Cortex-M33 with FPU (STM32U5).
+target = "thumbv8m.main-none-eabihf"
+
+[target."thumbv8m.main-none-eabihf"]
+# `cargo run` flashes over the on-board ST-LINK V3E and streams defmt logs.
+runner = "probe-rs run --chip STM32U585AIIx"
+
+[env]
+DEFMT_LOG = "info"

@@ -1,0 +1,45 @@
+[package]
+name = "step3-ns"
+description = "TZ spike step 3: async peripherals (USART1+GPDMA, SPI1+GPDMA, EXTI) and the OCTOSPI2 NOR from the non-secure image on B-U585I-IOT02A; secure side owns clocks."
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = ["nsc"]
+# Link ../secure/out-step3/secure_nsclib.o (make -C ../secure STEP=3) and call the secure
+# image through its NSC veneers at boot and in the heartbeat.
+nsc = []
+# Deliberately read secure flash once at boot: must fault (SecureFault/HardFault).
+probe-secure = []
+
+[dependencies]
+# No `memory-x`: memory.x in this crate carries the TZ non-secure layout.
+# Plain cortex-m executor for now; low power under TrustZone is step 5.
+embassy-stm32 = { version = "0.6", default-features = false, features = ["rt", "stm32u585ai", "defmt", "unstable-pac", "exti", "time-driver-tim2"] }
+embassy-executor = { version = "0.10", features = ["defmt", "platform-cortex-m", "executor-thread"] }
+embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime"] }
+defmt = "1"
+defmt-rtt = "1"
+panic-probe = { version = "1", features = ["print-defmt"] }
+cortex-m = { version = "0.7", features = ["critical-section-single-core", "inline-asm"] }
+cortex-m-rt = "0.7"
+
+# Standalone package (own workspace) so embassy-stm32 features of the
+# different steps never unify.
+[workspace]
+
+[profile.dev]
+opt-level = 1
+debug = 2
+
+[profile.release]
+debug = 2
+lto = "fat"
+opt-level = "s"
+codegen-units = 1
+
+# embassy-stm32 0.6.0 with upstream low-power fixes backported; shared with
+# the U5A5 spike (see ../../tz-u5a5/vendor/README.md).
+[patch.crates-io]
+embassy-stm32 = { path = "../../tz-u5a5/vendor/embassy-stm32-0.6.0" }

@@ -1,0 +1,14 @@
+[package]
+name = "hil-node"
+description = "Hardware-in-the-loop firmware node (Embassy)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+hil-common = { path = "../hil-common" }
+embassy-executor = { workspace = true }
+cortex-m = { workspace = true }
+cortex-m-rt = { workspace = true }
+panic-halt = { workspace = true }

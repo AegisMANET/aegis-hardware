@@ -1,0 +1,13 @@
+0.000000 [INFO ] reset flags: RCC_CSR=0x06004400 (IWDG=false SW=false PIN=true BOR=false) (step2_ns_app step2-ns-app/src/diag.rs:108)
+0.000000 [INFO ] previous run: no record (power-on or first boot) (step2_ns_app step2-ns-app/src/diag.rs:150)
+0.000000 [INFO ] IWDG option bits: IWDG_SW=1 IWDG_STOP=1 (1 = runs in Stop) (step2_ns_app step2-ns-app/src/diag.rs:171)
+ WARN probe_rs::util::rtt::client: RTT read pointer changed, re-attaching
+0.000000 [INFO ] reset flags: RCC_CSR=0x14004400 (IWDG=false SW=true PIN=true BOR=false) (step2_ns_app step2-ns-app/src/diag.rs:108)
+0.000000 [INFO ] previous run: boots=1 phase=0 blinks=0 buttons=0 ewi_fired=0 (step2_ns_app step2-ns-app/src/diag.rs:119)
+0.000000 [INFO ] IWDG option bits: IWDG_SW=1 IWDG_STOP=1 (1 = runs in Stop) (step2_ns_app step2-ns-app/src/diag.rs:171)
+0.000000 [INFO ] security: VTOR=0x08200000 (expect 0x08200000) TZEN=true code@0x082004a1 TT=0x000c0000 sp@0x2019ff78 TT=0x000c0000 (step2_ns_app step2-ns-app/src/main.rs:74)
+0.000000 [INFO ] nsc: SECURE_GetVersion=0x00010000 SECURE_Ping(41)=42 (step2_ns_app step2-ns-app/src/main.rs:86)
+0.000067 [INFO ] step2: embassy init done (non-secure) (step2_ns_app step2-ns-app/src/main.rs:50)
+0.000600 [INFO ] IWDG: 4 s timeout, early-wakeup post-mortem at 2 s (step2_ns_app step2-ns-app/src/diag.rs:194)
+0.000938 [INFO ] step2: running (step2_ns_app step2-ns-app/src/main.rs:61)
+60.001385 [INFO ] heartbeat: uptime 60 s, secure ping 61 (step2_ns_app step2-ns-app/src/main.rs:137)

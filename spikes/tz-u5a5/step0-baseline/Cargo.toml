@@ -1,0 +1,54 @@
+[package]
+name = "step0-baseline"
+description = "TZ spike step 0: Embassy baseline on NUCLEO-U5A5ZJ-Q with TZEN off (blinky, defmt, Stop2 + RTC wake)."
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = ["tim2"]
+# Time driver: TIM2, with the RTC wake-up timer bridging Stop. (embassy-stm32 0.6's
+# LPTIM time driver does not compile for the U5.)
+tim2 = ["embassy-stm32/time-driver-tim2"]
+# Build for current measurement: debug clocks off in Stop, LEDs mostly off,
+# long sleeps. RTT logging stops while the core is in Stop2.
+measure = []
+# Diagnostic: WFI sleep only, never SLEEPDEEP/Stop (keeps the debug link up).
+nostop = ["embassy-stm32/low-power-debug-with-sleep"]
+# Diagnostic: stay on the LDO (skip the SMPS switch).
+nosmps = []
+# Diagnostic: RTC (Stop wake-up timer) from the LSE crystal instead of LSI.
+lse = []
+# Diagnostic: after 20 blinks reset once, so the next boot logs the Stop statistics.
+stopcheck = []
+
+[dependencies]
+# `executor-thread` here gives the STM32 low-power executor (enters Stop1/Stop2 when idle).
+# No `memory-x`: memory.x in this crate (full chip, valid while TZEN=0).
+embassy-stm32 = { version = "0.6", default-features = false, features = ["rt", "stm32u5a5zj", "defmt", "unstable-pac", "exti", "low-power", "executor-thread"] }
+# Do NOT enable platform-cortex-m / executor-thread on embassy-executor: embassy-stm32 provides the platform.
+embassy-executor = { version = "0.10", features = ["defmt"] }
+embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime"] }
+defmt = "1"
+defmt-rtt = "1"
+panic-probe = { version = "1", features = ["print-defmt"] }
+cortex-m = { version = "0.7", features = ["critical-section-single-core", "inline-asm"] }
+cortex-m-rt = "0.7"
+
+# Standalone package (own workspace) so embassy-stm32 features of the
+# different steps never unify.
+[workspace]
+
+[profile.dev]
+opt-level = 1
+debug = 2
+
+[profile.release]
+debug = 2
+lto = "fat"
+opt-level = "s"
+codegen-units = 1
+
+# embassy-stm32 0.6.0 with two upstream low-power fixes backported (see ../vendor/README.md).
+[patch.crates-io]
+embassy-stm32 = { path = "../vendor/embassy-stm32-0.6.0" }

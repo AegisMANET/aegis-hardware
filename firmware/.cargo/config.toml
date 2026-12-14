@@ -1,0 +1,7 @@
+[build]
+# Default to Cortex-M4F/M7F (STM32). ESP32-S3 builds use the Xtensa toolchain (espup).
+target = "thumbv7em-none-eabihf"
+
+[net]
+# Lets cargo use git's own credentials for the (temporarily private) aegismanet dependency.
+git-fetch-with-cli = true

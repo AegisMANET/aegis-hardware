@@ -1,0 +1,13 @@
+[package]
+name = "hil-common"
+description = "Shared code for hardware-in-the-loop firmware nodes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+am-types = { workspace = true }
+am-platform = { workspace = true }
+am-transport-serial = { workspace = true }
+dtn-core = { workspace = true }

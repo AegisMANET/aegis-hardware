@@ -1,0 +1,5 @@
+target/
+**/target/
+
+# Local override that builds against a sibling aegismanet checkout (see README.md)
+/.cargo/aegismanet-local.toml

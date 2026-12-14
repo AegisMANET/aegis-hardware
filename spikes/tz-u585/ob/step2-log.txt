@@ -1,0 +1,27 @@
+0.000000 [INFO ] reset flags: RCC_CSR=0x14004400 (IWDG=false SW=true PIN=true BOR=false) (step2_ns_cmsis step2-ns-cmsis/src/diag.rs:112)
+0.000000 [INFO ] previous run: boots=1 phase=0 blinks=0 buttons=0 ewi_fired=0 (step2_ns_cmsis step2-ns-cmsis/src/diag.rs:123)
+0.000000 [INFO ] IWDG option bits: IWDG_SW=1 IWDG_STOP=1 (1 = runs in Stop) (step2_ns_cmsis step2-ns-cmsis/src/diag.rs:175)
+0.000000 [INFO ] security: VTOR=0x08100000 (expect 0x08100000) TZEN=true code@0x08100489 TT=0x000c0000 sp@0x200bff78 TT=0x000c0000 (step2_ns_cmsis step2-ns-cmsis/src/main.rs:74)
+0.000000 [INFO ] nsc: SECURE_GetVersion=0x00010000 SECURE_Ping(41)=42 (step2_ns_cmsis step2-ns-cmsis/src/main.rs:86)
+0.000067 [INFO ] step2: embassy init done (non-secure) (step2_ns_cmsis step2-ns-cmsis/src/main.rs:51)
+0.000576 [INFO ] IWDG: 4 s timeout, early-wakeup post-mortem at 2 s (step2_ns_cmsis step2-ns-cmsis/src/diag.rs:198)
+0.000913 [INFO ] step2: running (step2_ns_cmsis step2-ns-cmsis/src/main.rs:61)
+60.001361 [INFO ] heartbeat: uptime 60 s, secure ping 61, rtt flags 0x1, blocking mode cleared 1 times (step2_ns_cmsis step2-ns-cmsis/src/main.rs:139)
+
+# read-only hot-plug read at ~90 s
+Fri Dec 11 19:06:57 CET 2026
+## secure tzic_count, tzic_sr[0..3] (0x30000024, 20 bytes)
+0x30000024 : 00000000 00000000 00000000 00000000
+0x30000034 : 00000000
+## secure ping_count (0x30000038, 4 bytes)
+0x30000038 : 00000002
+## NS CRUMBS magic,boots,phase,blinks,buttons,ewi_fired (0x200401DC, 24 bytes)
+0x200401DC : 53543250 00000002 00000002 00000054
+0x200401EC : 00000000 00000000
+## RCC_CSR (NS) (0x46020CF4, 4 bytes)
+0x46020CF4 : 00004400
+## NS RTT_BLOCKING_CLEARED (0x20040050, 4 bytes)
+0x20040050 : 00000001
+## RTT up channel size,write,read,flags (0x20040028, 16 bytes)
+0x20040028 : 00000400 0000006B 0000006B 00000001
+Fri Dec 11 19:07:04 CET 2026

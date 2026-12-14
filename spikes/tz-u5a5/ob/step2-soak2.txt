@@ -1,0 +1,49 @@
+# Step 2 soak 2, 2026-12-11 (local time). NS image with RTT non-blocking guard.
+# Flashed NS image only (-w step2-ns-app.elf -v), software reset 15:06:11, one probe-rs attach (default blocking RTT mode) 15:06:16-15:08:31.
+
+0.000000 [INFO ] reset flags: RCC_CSR=0x14004400 (IWDG=false SW=true PIN=true BOR=false) (step2_ns_app step2-ns-app/src/diag.rs:108)
+0.000000 [INFO ] previous run: boots=1 phase=0 blinks=0 buttons=0 ewi_fired=0 (step2_ns_app step2-ns-app/src/diag.rs:119)
+0.000000 [INFO ] IWDG option bits: IWDG_SW=1 IWDG_STOP=1 (1 = runs in Stop) (step2_ns_app step2-ns-app/src/diag.rs:171)
+0.000000 [INFO ] security: VTOR=0x08200000 (expect 0x08200000) TZEN=true code@0x082004a1 TT=0x000c0000 sp@0x2019ff78 TT=0x000c0000 (step2_ns_app step2-ns-app/src/main.rs:76)
+0.000000 [INFO ] nsc: SECURE_GetVersion=0x00010000 SECURE_Ping(41)=42 (step2_ns_app step2-ns-app/src/main.rs:88)
+0.000067 [INFO ] step2: embassy init done (non-secure) (step2_ns_app step2-ns-app/src/main.rs:52)
+0.000593 [INFO ] IWDG: 4 s timeout, early-wakeup post-mortem at 2 s (step2_ns_app step2-ns-app/src/diag.rs:194)
+0.000930 [INFO ] step2: running (step2_ns_app step2-ns-app/src/main.rs:63)
+60.001378 [INFO ] heartbeat: uptime 60 s, secure ping 61, rtt flags 0x1, blocking mode cleared 1 times (step2_ns_app step2-ns-app/src/main.rs:169)
+120.002429 [INFO ] heartbeat: uptime 120 s, secure ping 121, rtt flags 0x1, blocking mode cleared 1 times (step2_ns_app step2-ns-app/src/main.rs:169)
+
+# One hot-plug read at the end
+Fri Dec 11 16:38:22 CET 2026
+## secure tzic_count, tzic_sr (0x30000020, 8 bytes)
+0x30000020 : 00000000 00000000
+## secure ping_count (0x30000034, 4 bytes)
+0x30000034 : 0000005D
+## NS CRUMBS magic,boots,phase,blinks,buttons,ewi_fired (0x200D01DC, 24 bytes)
+0x200D01DC : 53543250 00000002 00000002 000015C9
+0x200D01EC : 00000000 00000000
+## RCC_CSR (NS) (0x46020CF4, 4 bytes)
+0x46020CF4 : 00004400
+## RTT up channel size,write,read,flags (0x200D0028, 16 bytes)
+0x200D0028 : 00000400 000003EF 0000007E 00000001
+Fri Dec 11 16:38:24 CET 2026
+
+# Confirming hot-plug read after the RTT buffer filled (read-only)
+Fri Dec 11 17:10:15 CET 2026
+## secure tzic_count, tzic_sr (0x30000020, 8 bytes)
+0x30000020 : 00000000 00000000
+## secure ping_count (0x30000034, 4 bytes)
+0x30000034 : 0000007E
+## NS CRUMBS magic,boots,phase,blinks,buttons,ewi_fired (0x200D01DC, 24 bytes)
+0x200D01DC : 53543250 00000002 00000002 00001D55
+0x200D01EC : 00000000 00000000
+## RCC_CSR (NS) (0x46020CF4, 4 bytes)
+0x46020CF4 : 00004400
+## NS RTT_BLOCKING_CLEARED (0x200D0050, 4 bytes)
+0x200D0050 : 00000001
+## RTT up channel size,write,read,flags (0x200D0028, 16 bytes)
+0x200D0028 : 00000400 000002C5 0000007E 00000001
+Fri Dec 11 17:10:18 CET 2026
+# uptime 0x1D55 = 7509 s, ping 0x7E = 126 (125 heartbeats + 1), tzic_count 0, ewi_fired 0, RCC_CSR 0x4400,
+# guard count 1, RTT flags 0x1. Host read pointer still 0x7E; write pointer went 0x3EF -> wrapped -> 0x2C5:
+# 1607 bytes written since the host stopped reading, more than the 1024-byte buffer. Non-blocking mode
+# overwrote old data instead of waiting, and the app kept running (soak 1 reset at ~3900 s here).

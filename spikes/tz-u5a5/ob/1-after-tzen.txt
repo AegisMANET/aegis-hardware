@@ -1,0 +1,108 @@
+      -------------------------------------------------------------------
+                        STM32CubeProgrammer v2.18.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 004B00333433511437363934
+ST-LINK FW  : V3J10M3
+Board       : NUCLEO-U5A5ZJ-Q
+Voltage     : 3.27V
+SWD freq    : 50 KHz
+Connect mode: Under Reset
+Reset mode  : Hardware reset
+Device ID   : 0x481
+Revision ID : Rev X
+Device name : STM32U5xx
+Flash size  : 4 MBytes (default)
+Device type : MCU
+Device CPU  : Cortex-M33
+BL Version  : --
+Debug in Low Power mode enabled
+
+
+UPLOADING OPTION BYTES DATA ...
+
+  Bank          : 0x00
+  Address       : 0x50022040
+  Size          : 32 Bytes
+
+[==================================================] 100% 
+
+  Bank          : 0x01
+  Address       : 0x50022060
+  Size          : 16 Bytes
+
+[==================================================] 100% 
+
+
+OPTION BYTES BANK: 0
+
+   Read Out Protection:
+
+     RDP          : 0xAA (Level 0, no protection) 
+
+   BOR Level:
+
+     BOR_LEV      : 0x0 (BOR Level 0, reset level threshold is around 1.7 V) 
+
+   User Configuration:
+
+     TZEN         : 0x1 (Global TrustZone security enabled) 
+     nRST_STOP    : 0x1 (No reset generated when entering Stop mode) 
+     nRST_STDBY   : 0x1 (No reset generated when entering Standby mode) 
+     nRST_SHDW    : 0x1 (No reset generated when entering the Shutdown mode) 
+     SRAM1345_RST : 0x1 (SRAM1, SRAM3,SRAM4 and SRAM5 not erased when a system reset occurs) 
+     IWDG_SW      : 0x1 (Software independent watchdog) 
+     IWDG_STOP    : 0x1 (IWDG counter active in stop mode) 
+     IWDG_STDBY   : 0x1 (IWDG counter active in standby mode) 
+     WWDG_SW      : 0x1 (Software window watchdog) 
+     SWAP_BANK    : 0x0 (Bank 1 and bank 2 address are not swapped) 
+     SRAM2_PE     : 0x1 (SRAM2 parity check disable) 
+     SRAM2_RST    : 0x1 (SRAM2 is not erased when a system reset occurs) 
+     nSWBOOT0     : 0x1 (BOOT0 taken from PH3/BOOT0 pin) 
+     nBOOT0       : 0x1 (nBOOT0 = 1) 
+     PA15_PUPEN   : 0x1 (USB power delivery dead-battery disabled/ TDI pull-up activated) 
+     BKPRAM_ECC   : 0x1 (Backup RAM ECC check disabled) 
+     SRAM3_ECC    : 0x1 (SRAM3 ECC check disabled) 
+     SRAM2_ECC    : 0x1 (SRAM2 ECC check disabled) 
+     IO_VDD_HSLV  : 0x0 (High-speed IO at low VDD voltage feature disabled (VDD can exceed 2.5 V)) 
+     IO_VDDIO2_HSLV: 0x0 (High-speed IO at low VDDIO2 voltage feature disabled (VDDIO2 can exceed 2.5 V)) 
+
+   Boot Configuration:
+
+     NSBOOTADD0   : 0x100000  (0x8000000) 
+     NSBOOTADD1   : 0x17F200  (0xBF90000) 
+     SECBOOTADD0  : 0x180000  (0xC000000) 
+     BOOT_LOCK    : 0x0 (Boot based on the pad/option bit configuration) 
+
+   Secure Area 1:
+
+     SECWM1_PSTRT : 0x0  (0x8000000) 
+     SECWM1_PEND  : 0xFF  (0x81FE000) 
+     HDP1_PEND    : 0x0  (0xC000000) 
+     HDP1EN       : 0x0 (No HDP area 1) 
+
+   Write Protection 1:
+
+     WRP1A_PSTRT  : 0xFF  (0x81FE000) 
+     WRP1A_PEND   : 0x0  (0x8000000) 
+     UNLOCK_1A    : 0x1 (WRP1A start and end pages unlocked) 
+     WRP1B_PSTRT  : 0xFF  (0x81FE000) 
+     WRP1B_PEND   : 0x0  (0x8000000) 
+     UNLOCK_1B    : 0x1 (WRP1B start and end pages unlocked) 
+OPTION BYTES BANK: 1
+
+   Secure Area 2:
+
+     SECWM2_PSTRT : 0x0  (0x8200000) 
+     SECWM2_PEND  : 0xFF  (0x83FE000) 
+     HDP2_PEND    : 0x0  (0xC200000) 
+     HDP2EN       : 0x0 (No HDP area 2) 
+
+   Write Protection 2:
+
+     WRP2A_PSTRT  : 0xFF  (0x83FE000) 
+     WRP2A_PEND   : 0x0  (0x8200000) 
+     UNLOCK_2A    : 0x1 (WRP2A start and end pages unlocked) 
+     WRP2B_PSTRT  : 0xFF  (0x83FE000) 
+     WRP2B_PEND   : 0x0  (0x8200000) 
+     UNLOCK_2B    : 0x1 (WRP2B start and end pages unlocked) 

@@ -1,0 +1,29 @@
+# Cargo workspace for the embedded firmware (Embassy).
+[workspace]
+resolver = "2"
+members = ["hil-common", "hil-node"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Core crates come from aegismanet, pinned to one revision. Until the public
+# AegisMANET/aegismanet repo has a release tag, this points at the private
+# repo; switch both URLs (here and in ../tools/hil-harness) to
+# `git = "https://github.com/AegisMANET/aegismanet", tag = "..."` then.
+# To build against a local checkout instead, see ../README.md.
+am-types = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1", features = ["defmt"] }
+am-platform = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1", features = ["defmt"] }
+am-transport-serial = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1" }
+dtn-core = { git = "https://github.com/PervasiveDigital/aegismanet", rev = "4f5d0961c30b2f424f3bdc58d498f0ac2d5857c1" }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7"
+panic-halt = "1"
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"
