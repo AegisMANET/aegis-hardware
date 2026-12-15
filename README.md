@@ -42,17 +42,21 @@ The TrustZone spikes patch `embassy-stm32` from the copy vendored in
 
 ## Licence
 
+Hardware design files (schematics, PCB layouts, BOMs, mechanical drawings and other
+board sources) are licensed under the CERN Open Hardware Licence Version 2 - Permissive
+([LICENSE-CERN-OHL-P](LICENSE-CERN-OHL-P)), SPDX `CERN-OHL-P-2.0`.
+
 Firmware, tools and documentation are licensed under either of
 
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
 - MIT licence ([LICENSE-MIT](LICENSE-MIT))
 
-at your option. The licence for board design files (schematics, layouts, BOMs) will be
-set when the first ones are added.
+at your option.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for
-inclusion in the work by you, as defined in the Apache-2.0 licence, shall be dual
-licensed as above, without any additional terms or conditions.
+inclusion in the work by you, as defined in the Apache-2.0 licence, shall be licensed as
+above (hardware design files under CERN-OHL-P-2.0, everything else dual licensed),
+without any additional terms or conditions.
 
 ## Contributing and security
 
