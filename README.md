@@ -12,6 +12,7 @@ specific to the AegisMANET reference node: its design, its firmware and its benc
 | [docs/reference-node.md](docs/reference-node.md) | Reference node design |
 | [docs/firmware-platform.md](docs/firmware-platform.md) | Firmware platform check (Embassy vs Zephyr) and the TrustZone plan |
 | [docs/test/](docs/test/README.md) | RF bench setup and test procedures |
+| [hardware/radio-interface/](hardware/radio-interface/README.md) | USB radio interface for off-the-shelf radios: draft schematic |
 | [firmware/](firmware/README.md) | Embassy firmware workspace (`hil-node`, `hil-common`) |
 | [tools/hil-harness/](tools/hil-harness) | Host controller for the wired hardware-in-the-loop bench |
 | [spikes/](spikes) | TrustZone experiments on the STM32U585 and STM32U5A5 |

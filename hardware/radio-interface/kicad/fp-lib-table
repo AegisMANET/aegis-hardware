@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "rif")(type "KiCad")(uri "${KIPRJMOD}/lib/rif.pretty")(options "")(descr "Radio interface project footprints"))
+)

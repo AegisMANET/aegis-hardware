@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "filename": "radio_interface.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "b212fbef-7c82-4a71-9028-d24d9d131956",
+      "Root"
+    ],
+    [
+      "a1dcb1a8-e5d1-4650-a51e-ddd9d448fde8",
+      "USB and power"
+    ],
+    [
+      "102e01d3-532a-4f4e-84a8-6e2857ac64ec",
+      "Processor"
+    ],
+    [
+      "2ff744ca-99a2-42e6-8e19-8b766db8f0e1",
+      "Audio"
+    ],
+    [
+      "cd8d16cf-56f8-408f-b25e-833b45dd71f7",
+      "Radio side"
+    ]
+  ],
+  "boards": [],
+  "text_variables": {}
+}
