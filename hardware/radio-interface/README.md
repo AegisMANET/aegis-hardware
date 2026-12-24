@@ -4,7 +4,8 @@ A USB box that connects a computer running AegisMANET to an off-the-shelf radio.
 transmit control and serial data together, so each radio needs one cable for both operating and programming.
 The radio side is electrically isolated from the computer.
 
-**Status: draft schematic, revision A0.** Nothing has been built, simulated or measured. There is no board layout and
+**Status: paused in December 2026, not built.** This is a draft schematic, revision A0, kept as an open design. Existing
+adapters cover most radios; work may resume if AegisMANET users meet a problem that those can't solve. Nothing has been built, simulated or measured. There is no board layout and
 no firmware yet.
 
 | File | Contents |
