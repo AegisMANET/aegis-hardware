@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "rif")(type "KiCad")(uri "${KIPRJMOD}/lib/rif.kicad_sym")(options "")(descr "Radio interface project symbols"))
+	(lib (name "rif_sch")(type "KiCad")(uri "${KIPRJMOD}/lib/rif_sch.kicad_sym")(options "")(descr "IC symbols drawn for this layout"))
+)

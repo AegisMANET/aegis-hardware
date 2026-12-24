@@ -1,0 +1,233 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "b212fbef-7c82-4a71-9028-d24d9d131956")
+	(paper "A3")
+	(title_block
+		(title "One-cable USB radio interface")
+		(date "2026-12-24")
+		(rev "A0 draft")
+		(company "")
+		(comment 1 "AegisMANET. Licence: CERN-OHL-P-2.0")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a1dcb1a8-e5d1-4650-a51e-ddd9d448fde8")
+		(property "Sheetname" "USB and power"
+			(at 30.48 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_power.kicad_sch"
+			(at 30.48 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "radio_interface"
+				(path "/b212fbef-7c82-4a71-9028-d24d9d131956"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "102e01d3-532a-4f4e-84a8-6e2857ac64ec")
+		(property "Sheetname" "Processor"
+			(at 106.68 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 106.68 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "radio_interface"
+				(path "/b212fbef-7c82-4a71-9028-d24d9d131956"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 182.88 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2ff744ca-99a2-42e6-8e19-8b766db8f0e1")
+		(property "Sheetname" "Audio"
+			(at 182.88 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 182.88 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "radio_interface"
+				(path "/b212fbef-7c82-4a71-9028-d24d9d131956"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 259.08 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cd8d16cf-56f8-408f-b25e-833b45dd71f7")
+		(property "Sheetname" "Radio side"
+			(at 259.08 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "radio.kicad_sch"
+			(at 259.08 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "radio_interface"
+				(path "/b212fbef-7c82-4a71-9028-d24d9d131956"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "One-cable USB radio interface: draft schematic for review. Nothing has been built or bench tested.\nUSB-C to the computer, one RJ50 (10P10C) jack to the radio. The two sides share no ground: USB data crosses U101, power crosses T101."
+		(exclude_from_sim no)
+		(at 30.48 131.36 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea7db6e1-fb78-438b-b44c-02393a59581b")
+	)
+	(text "RJ50 contacts:  1 ID (resistor to GND in the plug)   2 AUX (squelch in, or mode select)   3 RXD (from radio)   4 TXD (to radio)   5 VAUX (5 V, off by default)\n6 PTT (pulls to GND)   7 GND   8 MIC (to radio, no DC)   9 SPK- (never joined to GND in this box)   10 SPK+   shell: cable shield"
+		(exclude_from_sim no)
+		(at 30.48 146.52 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd0ade40-8e3e-467d-9431-02dc2fc64708")
+	)
+	(text "The jack looks like a network port: the case needs a prominent RADIO ONLY label."
+		(exclude_from_sim no)
+		(at 30.48 161.68 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "34ac1f32-ef47-4dce-a9dc-51e832a7947d")
+	)
+	(text "Before layout: draw the RJ50 footprint, confirm parts marked (select), prove the USB functions and the audio clock on an STM32H503 board."
+		(exclude_from_sim no)
+		(at 30.48 171.76 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "478287c0-b720-4e13-a7a0-63e451f63f2d")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

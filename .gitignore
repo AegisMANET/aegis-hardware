@@ -3,3 +3,9 @@ target/
 
 # Local override that builds against a sibling aegismanet checkout (see README.md)
 /.cargo/aegismanet-local.toml
+
+# KiCad per-user and backup files
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
